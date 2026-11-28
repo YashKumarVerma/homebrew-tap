@@ -7,13 +7,13 @@ cask "gcal" do
 
   url "https://github.com/YashKumarVerma/gcal/releases/download/v#{version}/gcal-darwin-#{arch}.tar.gz"
   name "gcal"
-  desc "Today's Google Calendar meetings in the terminal, from the private iCal link"
+  desc "Google Calendar in the terminal: day and month views, join calls, multiple calendars"
   homepage "https://github.com/YashKumarVerma/gcal"
 
   binary "gcal"
 
   # ponytail: unsigned binary; drop this once releases are notarized
-  postflight do
-    system_command "/usr/bin/xattr", args: ["-d", "com.apple.quarantine", "#{staged_path}/gcal"], must_succeed: false
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-d", "com.apple.quarantine", "{{staged_path}}/gcal"], must_succeed: false
   end
 end
