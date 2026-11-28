@@ -1,13 +1,21 @@
 class Gcal < Formula
   desc "Today's Google Calendar meetings in the terminal, from the private iCal link"
   homepage "https://github.com/YashKumarVerma/gcal"
-  url "https://github.com/YashKumarVerma/gcal/archive/refs/tags/v0.1.1.tar.gz"
-  sha256 "dbb7525f7ffa4573b33553ef878780a73f66321f7748e1d34ce05fb83c4a6381"
+  version "0.1.1"
 
-  depends_on "go" => :build
+  on_arm do
+    url "https://github.com/YashKumarVerma/gcal/releases/download/v0.1.1/gcal-darwin-arm64.tar.gz"
+    sha256 "f637419b24545554938caaea257e65e63c1f0653a88c392beda55f4e2d2b7d68"
+  end
+  on_intel do
+    url "https://github.com/YashKumarVerma/gcal/releases/download/v0.1.1/gcal-darwin-amd64.tar.gz"
+    sha256 "204c01ac0d7b84e748bcf1079598e3c06ab366f0d549d8c31afcbd21176ac7ba"
+  end
+
+  depends_on :macos
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w")
+    bin.install "gcal"
   end
 
   test do
