@@ -1,9 +1,9 @@
 cask "gcal" do
   arch arm: "arm64", intel: "amd64"
 
-  version "0.1.1"
-  sha256 arm:   "f637419b24545554938caaea257e65e63c1f0653a88c392beda55f4e2d2b7d68",
-         intel: "204c01ac0d7b84e748bcf1079598e3c06ab366f0d549d8c31afcbd21176ac7ba"
+  version "0.2.0"
+  sha256 arm:   "d9fe94ab00ab707c70d8246cab45e1b2b88d60002c01767f39a870179d3585d3",
+         intel: "3a9463bff458f180428cd05457fb08fc1aa1dad9952b1ea02d3a3a17fc084177"
 
   url "https://github.com/YashKumarVerma/gcal/releases/download/v#{version}/gcal-darwin-#{arch}.tar.gz"
   name "gcal"
